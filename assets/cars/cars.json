@@ -1,0 +1,434 @@
+[
+ {
+  "key": "p911",
+  "brand": "Porsche",
+  "model": "911 Carrera",
+  "kind": "Coupé",
+  "tier": "lux",
+  "alias": "992",
+  "bbox": [
+   0.14,
+   0.3383,
+   0.9025,
+   0.7317
+  ],
+  "w": 1600,
+  "h": 1200
+ },
+ {
+  "key": "gclass",
+  "brand": "Mercedes",
+  "model": "Classe G",
+  "kind": "4x4",
+  "tier": "lux",
+  "alias": "g63 g 63 amg g-class",
+  "bbox": [
+   0.155,
+   0.215,
+   0.8888,
+   0.6925
+  ],
+  "w": 1600,
+  "h": 1200
+ },
+ {
+  "key": "urus",
+  "brand": "Lamborghini",
+  "model": "Urus",
+  "kind": "SUV",
+  "tier": "lux",
+  "alias": "lambo",
+  "bbox": [
+   0.105,
+   0.3083,
+   0.8762,
+   0.7058
+  ],
+  "w": 1600,
+  "h": 1200
+ },
+ {
+  "key": "rangerover",
+  "brand": "Land Rover",
+  "model": "Range Rover",
+  "kind": "SUV",
+  "tier": "lux",
+  "alias": "range vogue",
+  "bbox": [
+   0.0825,
+   0.3133,
+   0.8912,
+   0.6975
+  ],
+  "w": 1600,
+  "h": 1200
+ },
+ {
+  "key": "rs6",
+  "brand": "Audi",
+  "model": "RS6 Avant",
+  "kind": "Break",
+  "tier": "lux",
+  "alias": "rs 6",
+  "bbox": [
+   0.1106,
+   0.3525,
+   0.8938,
+   0.7258
+  ],
+  "w": 1600,
+  "h": 1200
+ },
+ {
+  "key": "m4",
+  "brand": "BMW",
+  "model": "M4",
+  "kind": "Coupé",
+  "tier": "lux",
+  "alias": "competition",
+  "bbox": [
+   0.1169,
+   0.395,
+   0.8806,
+   0.7233
+  ],
+  "w": 1600,
+  "h": 1200
+ },
+ {
+  "key": "cayb",
+  "brand": "Porsche",
+  "model": "Cayenne",
+  "kind": "SUV",
+  "tier": "lux",
+  "alias": "",
+  "bbox": [
+   0.0756,
+   0.28,
+   0.9181,
+   0.7117
+  ],
+  "w": 1600,
+  "h": 1200
+ },
+ {
+  "key": "classes",
+  "brand": "Mercedes",
+  "model": "Classe S",
+  "kind": "Berline",
+  "tier": "lux",
+  "alias": "s-class s500 s350 s 500",
+  "bbox": [
+   0.0831,
+   0.3342,
+   0.9119,
+   0.6908
+  ],
+  "w": 1600,
+  "h": 1200
+ },
+ {
+  "key": "roma",
+  "brand": "Ferrari",
+  "model": "Roma",
+  "kind": "Coupé",
+  "tier": "lux",
+  "alias": "",
+  "bbox": [
+   0.0794,
+   0.34,
+   0.9119,
+   0.6933
+  ],
+  "w": 1600,
+  "h": 1200
+ },
+ {
+  "key": "amggt",
+  "brand": "Mercedes",
+  "model": "AMG GT",
+  "kind": "Coupé",
+  "tier": "lux",
+  "alias": "gt63",
+  "bbox": [
+   0.0544,
+   0.3133,
+   0.9081,
+   0.7433
+  ],
+  "w": 1600,
+  "h": 1200
+ },
+ {
+  "key": "rsq8",
+  "brand": "Audi",
+  "model": "RS Q8",
+  "kind": "SUV",
+  "tier": "lux",
+  "alias": "q8 rsq8",
+  "bbox": [
+   0.0813,
+   0.295,
+   0.925,
+   0.7142
+  ],
+  "w": 1600,
+  "h": 1200
+ },
+ {
+  "key": "x5",
+  "brand": "BMW",
+  "model": "X5",
+  "kind": "SUV",
+  "tier": "lux",
+  "alias": "x5m x5 m",
+  "bbox": [
+   0.0975,
+   0.2492,
+   0.895,
+   0.7108
+  ],
+  "w": 1600,
+  "h": 1200
+ },
+ {
+  "key": "lc300",
+  "brand": "Toyota",
+  "model": "Land Cruiser 300",
+  "kind": "4x4",
+  "tier": "lux",
+  "alias": "lc300 lc 300 v8 landcruiser",
+  "bbox": [
+   0.1013,
+   0.275,
+   0.8588,
+   0.6683
+  ],
+  "w": 1600,
+  "h": 1200
+ },
+ {
+  "key": "macan",
+  "brand": "Porsche",
+  "model": "Macan",
+  "kind": "SUV",
+  "tier": "lux",
+  "alias": "",
+  "bbox": [
+   0.1244,
+   0.2925,
+   0.8538,
+   0.6808
+  ],
+  "w": 1600,
+  "h": 1200
+ },
+ {
+  "key": "rs3",
+  "brand": "Audi",
+  "model": "RS3 Sportback",
+  "kind": "Citadine",
+  "tier": "lux",
+  "alias": "rs 3",
+  "bbox": [
+   0.0725,
+   0.3342,
+   0.92,
+   0.755
+  ],
+  "w": 1600,
+  "h": 1200
+ },
+ {
+  "key": "classec",
+  "brand": "Mercedes",
+  "model": "Classe C",
+  "kind": "Berline",
+  "tier": "lux",
+  "alias": "c-class c200 c300 c 200",
+  "bbox": [
+   0.0681,
+   0.2992,
+   0.9137,
+   0.7308
+  ],
+  "w": 1600,
+  "h": 1200
+ },
+ {
+  "key": "q5",
+  "brand": "Audi",
+  "model": "Q5",
+  "kind": "SUV",
+  "tier": "lux",
+  "alias": "",
+  "bbox": [
+   0.0963,
+   0.3192,
+   0.8975,
+   0.7158
+  ],
+  "w": 1600,
+  "h": 1200
+ },
+ {
+  "key": "golf8",
+  "brand": "Volkswagen",
+  "model": "Golf 8",
+  "kind": "Citadine",
+  "tier": "std",
+  "alias": "golf gti vw",
+  "bbox": [
+   0.0994,
+   0.2833,
+   0.9075,
+   0.7342
+  ],
+  "w": 1600,
+  "h": 1200
+ },
+ {
+  "key": "tiguan",
+  "brand": "Volkswagen",
+  "model": "Tiguan",
+  "kind": "SUV",
+  "tier": "std",
+  "alias": "vw",
+  "bbox": [
+   0.0881,
+   0.2492,
+   0.905,
+   0.7233
+  ],
+  "w": 1600,
+  "h": 1200
+ },
+ {
+  "key": "polo",
+  "brand": "Volkswagen",
+  "model": "Polo",
+  "kind": "Citadine",
+  "tier": "std",
+  "alias": "vw",
+  "bbox": [
+   0.0813,
+   0.325,
+   0.9087,
+   0.74
+  ],
+  "w": 1600,
+  "h": 1200
+ },
+ {
+  "key": "clio",
+  "brand": "Renault",
+  "model": "Clio 5",
+  "kind": "Citadine",
+  "tier": "std",
+  "alias": "clio5",
+  "bbox": [
+   0.16,
+   0.29,
+   0.8875,
+   0.7175
+  ],
+  "w": 1600,
+  "h": 1200
+ },
+ {
+  "key": "p208",
+  "brand": "Peugeot",
+  "model": "208",
+  "kind": "Citadine",
+  "tier": "std",
+  "alias": "",
+  "bbox": [
+   0.0856,
+   0.2992,
+   0.9062,
+   0.7475
+  ],
+  "w": 1600,
+  "h": 1200
+ },
+ {
+  "key": "p3008",
+  "brand": "Peugeot",
+  "model": "3008",
+  "kind": "SUV",
+  "tier": "std",
+  "alias": "",
+  "bbox": [
+   0.0769,
+   0.2633,
+   0.9156,
+   0.6658
+  ],
+  "w": 1600,
+  "h": 1200
+ },
+ {
+  "key": "tucson",
+  "brand": "Hyundai",
+  "model": "Tucson",
+  "kind": "SUV",
+  "tier": "std",
+  "alias": "",
+  "bbox": [
+   0.0938,
+   0.2692,
+   0.8481,
+   0.6133
+  ],
+  "w": 1600,
+  "h": 1200
+ },
+ {
+  "key": "hilux",
+  "brand": "Toyota",
+  "model": "Hilux",
+  "kind": "Pick-up",
+  "tier": "std",
+  "alias": "pickup",
+  "bbox": [
+   0.0725,
+   0.295,
+   0.9613,
+   0.7083
+  ],
+  "w": 1600,
+  "h": 1200
+ },
+ {
+  "key": "classea",
+  "brand": "Mercedes",
+  "model": "Classe A",
+  "kind": "Citadine",
+  "tier": "std",
+  "alias": "a-class a180 a200",
+  "bbox": [
+   0.0644,
+   0.3017,
+   0.9369,
+   0.7325
+  ],
+  "w": 1600,
+  "h": 1200
+ },
+ {
+  "key": "a3",
+  "brand": "Audi",
+  "model": "A3 Sportback",
+  "kind": "Citadine",
+  "tier": "std",
+  "alias": "",
+  "bbox": [
+   0.1231,
+   0.2892,
+   0.8781,
+   0.6625
+  ],
+  "w": 1600,
+  "h": 1200
+ }
+]
