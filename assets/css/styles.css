@@ -1139,7 +1139,7 @@ h2 .h-accent{font-size:clamp(30px,4.2vw,64px)}
   .trust{margin-top:28px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%}
   .trust li{padding:0 6px}
   .trust strong{font-size:26px}
-  .hero-deck{height:clamp(340px,100vw,460px);margin-top:36px}
+  .hero-deck{height:calc(clamp(340px,100vw,460px) + 30px);margin-top:36px}
   .dc-c{--w:clamp(180px,50vw,240px);border-radius:24px}
   .dc-l,.dc-r{--w:clamp(130px,36vw,180px);--y:-50px}
   .dc-l{--x:-31vw}
@@ -1147,7 +1147,7 @@ h2 .h-accent{font-size:clamp(30px,4.2vw,64px)}
   .dc-ll,.dc-rr,.f-ppf,.deck-card figcaption{display:none}
   .f-google{left:10px;top:0;padding:10px 13px}
   .f-big{font-size:30px}
-  .f-wa{left:auto;right:22px;top:auto;bottom:13%;padding:10px 14px 10px 10px;max-width:calc(100% - 44px)}
+  .f-wa{left:auto;right:10px;top:19px;bottom:auto;padding:10px 14px 10px 10px}
   .hero-tag{display:none}
   .f-wa .f-txt small{display:none}
   .stats-in{grid-template-columns:1fr 1fr;row-gap:40px}
