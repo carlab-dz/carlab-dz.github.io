@@ -583,6 +583,14 @@ h2 .h-accent{font-size:clamp(30px,4.2vw,64px)}
   .c3d-cars::-webkit-scrollbar{display:none}
   .car{scroll-snap-align:start}
   .fss{gap:14px 10px}
+  /* sur téléphone : la palette juste sous la voiture (on voit la couleur changer sans descendre), puis finition, puis modèle */
+  .c3d-s-own{order:1}.c3d-s-col{order:2}.c3d-s-fin{order:3}.c3d-s-car{order:4}.c3d-sum{order:5}.c3d-credit{order:6}
+  .c3d-panel>.c3d-step{padding:24px 0;border-top:1px solid rgba(255,255,255,.1)}
+  .cov3d.mode-cat .c3d-s-col,.cov3d.mode-own .c3d-s-own{padding-top:2px;border-top:0}
+  #c3dChips{gap:12px 9px}
+  #c3dChips .fs{gap:7px}
+  #c3dChips .fs-card{aspect-ratio:1/.84}
+  #c3dChips .fs-name{font-size:11px}
   .cov3d.mode-cat .c3d-stage{height:auto;min-height:0;aspect-ratio:3/2;max-height:52vh}
   .cov3d.mode-cat .c3d-compare{right:10px;bottom:10px;padding:8px 12px;font-size:12px}
   .c3d:fullscreen,.c3d.is-max{padding:0}
@@ -1139,7 +1147,7 @@ h2 .h-accent{font-size:clamp(30px,4.2vw,64px)}
   .dc-ll,.dc-rr,.f-ppf,.deck-card figcaption{display:none}
   .f-google{left:10px;top:0;padding:10px 13px}
   .f-big{font-size:30px}
-  .f-wa{left:auto;right:8px;top:auto;bottom:30%;padding:10px 12px}
+  .f-wa{left:auto;right:22px;top:auto;bottom:13%;padding:10px 14px 10px 10px;max-width:calc(100% - 44px)}
   .hero-tag{display:none}
   .f-wa .f-txt small{display:none}
   .stats-in{grid-template-columns:1fr 1fr;row-gap:40px}

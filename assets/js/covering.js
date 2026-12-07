@@ -5,7 +5,7 @@
    2) Il choisit la finition puis la couleur (nuancier de films) : la photo est repeinte (covering-photo.js).
    Couleurs : COLORS. Finitions : FIN.
    ========================================================================== */
-import { createPhotoEngine } from './covering-photo.js?v=20261206';
+import { createPhotoEngine } from './covering-photo.js?v=20261207';
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
@@ -108,15 +108,27 @@ function syncUI() {
     else cr.textContent = 'Rendu 3D indicatif : la teinte se valide sur échantillon, à l\'atelier.';
   }
   thumbs();
-  if (photo && photo.ready()) fade(() => photo.set({ color: hex, fin: state.fin }));
+  repaint();
+}
+
+// repeindre la voiture : le choix (échantillon entouré) s'affiche d'abord, puis la voiture change.
+// Plusieurs touches rapides = un seul calcul, avec le dernier choix.
+let paintT = 0;
+function repaint() {
+  if (!photo || !photo.ready() || paintT) return;
+  paintT = setTimeout(() => {
+    paintT = 0;
+    if (photo && photo.ready()) fade(() => photo.set({ color: COLORS[state.color][1], fin: state.fin }));
+  }, 24);
 }
 
 // fondu doux entre l'ancienne et la nouvelle image
 function fade(fn) {
   const v = $('#phCanvas'), f = $('#phFade');
   if (!v || !f || reduce || !v.width) { fn(); return; }
-  f.width = v.width; f.height = v.height;
-  f.getContext('2d').drawImage(v, 0, 0);
+  const fx = f.getContext('2d');
+  if (f.width !== v.width || f.height !== v.height) { f.width = v.width; f.height = v.height; } else fx.clearRect(0, 0, f.width, f.height);
+  fx.drawImage(v, 0, 0);
   f.style.transition = 'none'; f.style.opacity = '1';
   fn();
   requestAnimationFrame(() => { f.style.transition = 'opacity .42s ease'; f.style.opacity = '0'; });

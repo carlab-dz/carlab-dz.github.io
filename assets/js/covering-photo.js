@@ -35,6 +35,9 @@ export function createPhotoEngine(view) {
   let preset = null; // { bbox } quand la photo vient du catalogue (masque déjà prêt)
   // studio : voiture entière détourée (catalogue) → posée sur un sol de studio avec ombre et reflet
   let studio = null, layersDirty = true;
+  // catalogue : pixels de peinture (masque > 0) et leur clarté relative, calculés une fois par voiture.
+  // Changer de couleur ne recalcule que ces pixels (rapide sur téléphone), pas toute l'image.
+  let pIdx = null, pRat = null, carImg = null, refImg = null;
   const carC = document.createElement('canvas'), cctx = carC.getContext('2d');
   const refC = document.createElement('canvas'), rctx = refC.getContext('2d');
   const shC = document.createElement('canvas'), shctx = shC.getContext('2d');
@@ -51,7 +54,7 @@ export function createPhotoEngine(view) {
       catch (e) { bmp = await imgFrom(URL.createObjectURL(src)); }
     } else bmp = await imgFrom(src);
     if (tok !== loadTok) return false;
-    preset = null; studio = null;
+    preset = null; studio = null; pIdx = pRat = carImg = refImg = null;
     setImage(bmp, seg);
     return true;
   }
@@ -80,7 +83,7 @@ export function createPhotoEngine(view) {
     const [img, mimg, cimg] = await Promise.all([imgFrom(src), imgFrom(maskSrc), carSrc ? imgFrom(carSrc).catch(() => null) : null]);
     if (tok !== loadTok) return false; // une autre voiture a été choisie entre-temps
     setImage(img, false);
-    preset = { bbox: bbox || [0, 0, 1, 1] };
+    preset = { bbox: bbox || [0, 0, 1, 1] }; pIdx = pRat = carImg = refImg = null;
     studio = cimg ? buildStudio(cimg) : null; layersDirty = true;
     bctx.clearRect(0, 0, W, H); bctx.imageSmoothingEnabled = true; bctx.imageSmoothingQuality = 'high';
     bctx.drawImage(mimg, 0, 0, W, H);
@@ -92,6 +95,14 @@ export function createPhotoEngine(view) {
     for (let i = 0; i < a.length; i += 16) if (a[i + 3] > 160) vs.push(Math.max(TO_LIN[o[i]], TO_LIN[o[i + 1]], TO_LIN[o[i + 2]]));
     vs.sort((x, y) => x - y);
     Lm = Math.max(0.01, vs.length ? vs[(vs.length * 0.5) | 0] : 0.3);
+    let cnt = 0;
+    for (let i = 3; i < a.length; i += 4) if (a[i]) cnt++;
+    pIdx = new Int32Array(cnt); pRat = new Float32Array(cnt);
+    for (let i = 0, k = 0; i < a.length; i += 4) {
+      if (!a[i + 3]) continue;
+      const r = TO_LIN[o[i]], g = TO_LIN[o[i + 1]], b = TO_LIN[o[i + 2]];
+      pIdx[k] = i; pRat[k] = (r > g ? (r > b ? r : b) : (g > b ? g : b)) / Lm; k++;
+    }
     recolor(); draw();
     return true;
   }
@@ -133,14 +144,26 @@ export function createPhotoEngine(view) {
     return { A, floor, x0, x1, top, bot: bmax, refl, carh };
   }
   // calques voiture + reflet, refaits à chaque couleur (ou « voir l'original »)
+  // 1re fois pour une voiture : toute l'image ; ensuite seuls les pixels de peinture sont recopiés (le reste ne change jamais)
   function buildLayers() {
     const src = (showOrig ? orig : out).data, A = studio.A, refl = studio.refl;
-    carC.width = W; carC.height = H; refC.width = W; refC.height = H + refl;
-    const car = cctx.createImageData(W, H), cd = car.data;
-    cd.set(src);
-    for (let p = 0, i = 3; p < A.length; p++, i += 4) cd[i] = A[p];
-    cctx.putImageData(car, 0, 0);
-    const rf = rctx.createImageData(W, H + refl), rd = rf.data, L = refl * 0.45;
+    let cd;
+    if (!carImg || !refImg) {
+      carC.width = W; carC.height = H; refC.width = W; refC.height = H + refl;
+      carImg = cctx.createImageData(W, H); cd = carImg.data;
+      cd.set(src);
+      for (let p = 0, i = 3; p < A.length; p++, i += 4) cd[i] = A[p];
+      refImg = rctx.createImageData(W, H + refl);
+    } else {
+      cd = carImg.data;
+      if (pIdx) for (let k = 0; k < pIdx.length; k++) { const i = pIdx[k]; cd[i] = src[i]; cd[i + 1] = src[i + 1]; cd[i + 2] = src[i + 2]; }
+      else for (let i = 0; i < cd.length; i += 4) { cd[i] = src[i]; cd[i + 1] = src[i + 1]; cd[i + 2] = src[i + 2]; }
+    }
+    cctx.putImageData(carImg, 0, 0);
+    // reflet : mêmes positions à chaque couleur, on réécrit seulement les valeurs
+    const rd = refImg.data, L = refl * 0.45;
+    if (!studio.rw) { studio.rw = new Float32Array(refl + 1); for (let k = 1; k <= refl; k++) studio.rw[k] = 0.2 * Math.exp(-((k / L) ** 2)); }
+    const rw = studio.rw;
     for (let x = studio.x0; x <= studio.x1; x++) {
       const f = studio.floor[x];
       for (let k = 1; k <= refl; k++) {
@@ -148,10 +171,10 @@ export function createPhotoEngine(view) {
         if (ys < 0 || yd >= H + refl) break;
         const si = (ys * W + x) * 4, di = (yd * W + x) * 4, a = cd[si + 3]; if (!a) continue;
         rd[di] = cd[si] * 0.8; rd[di + 1] = cd[si + 1] * 0.8; rd[di + 2] = cd[si + 2] * 0.8;
-        rd[di + 3] = a * 0.2 * Math.exp(-((k / L) ** 2));
+        rd[di + 3] = a * rw[k];
       }
     }
-    rctx.putImageData(rf, 0, 0);
+    rctx.putImageData(refImg, 0, 0);
     layersDirty = false;
   }
   const imgFrom = (url) => new Promise((ok, ko) => { const im = new Image(); im.decoding = 'async'; im.onload = () => ok(im); im.onerror = ko; im.src = url; });
@@ -268,13 +291,20 @@ export function createPhotoEngine(view) {
     layersDirty = true;
     if (!orig || !out) return; // couleur choisie avant que la photo soit chargée
     const o = orig.data, d = out.data;
-    d.set(o);
+    const fast = !!(preset && pIdx && alpha); // catalogue : seuls les pixels de peinture changent, le reste de « out » reste l'original
+    if (!fast) d.set(o);
     if (!alpha) return;
     const L = LOOK[look.fin] || LOOK.satine, [cr, cg, cb] = hexLin(look.color);
-    for (let i = 0; i < d.length; i += 4) {
-      const a = alpha[i + 3]; if (!a) continue;
-      const r = TO_LIN[o[i]], g = TO_LIN[o[i + 1]], b = TO_LIN[o[i + 2]];
-      const ratio = (preset ? (r > g ? (r > b ? r : b) : (g > b ? g : b)) : 0.2126 * r + 0.7152 * g + 0.0722 * b) / Lm;
+    const n = fast ? pIdx.length : d.length >> 2;
+    for (let p = 0; p < n; p++) {
+      let i, ratio;
+      if (fast) { i = pIdx[p]; ratio = pRat[p]; }
+      else {
+        i = p << 2; if (!alpha[i + 3]) continue;
+        const r = TO_LIN[o[i]], g = TO_LIN[o[i + 1]], b = TO_LIN[o[i + 2]];
+        ratio = (preset ? (r > g ? (r > b ? r : b) : (g > b ? g : b)) : 0.2126 * r + 0.7152 * g + 0.0722 * b) / Lm;
+      }
+      const a = alpha[i + 3];
       let shade = 1 + (Math.min(ratio, 1.25) - 1) * L.contrast; if (shade < 0) shade = 0;
       shade += L.lift;
       let spec = ratio > L.start ? (ratio - L.start) * Lm * L.spec : 0;
