@@ -29,7 +29,7 @@
 <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@400,500,700,800,900&amp;display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Michroma&amp;family=Roboto:wght@400;500&amp;display=swap">
 <link rel="preload" as="image" href="assets/img/hero-poster.jpg">
-<link rel="stylesheet" href="assets/css/styles.css?v=20261208">
+<link rel="stylesheet" href="assets/css/styles.css?v=20261208b">
 
 <script type="application/ld+json">
 {
@@ -179,6 +179,17 @@
       <a href="#devis" class="btn btn-gold btn-lg magnetic">Recevoir mon devis <svg class="i"><use href="#i-arrow"/></svg></a>
       <a href="#" class="btn btn-glass btn-lg" data-wa="Bonjour Carlab, je voudrais un renseignement." data-track="whatsapp"><svg class="i"><use href="#i-wa"/></svg>WhatsApp</a>
     </div>
+    <nav class="hero-quick" aria-label="Accès direct aux services">
+      <p class="hq-k">Allez droit au service</p>
+      <div class="hq-grid">
+        <a class="hq" href="#svc-ppf"><svg class="i"><use href="#i-shield"/></svg><span>PPF</span></a>
+        <a class="hq" href="#svc-covering"><svg class="i"><use href="#i-roll"/></svg><span>Covering</span></a>
+        <a class="hq" href="#svc-fume"><svg class="i"><use href="#i-sun"/></svg><span>Film solaire</span></a>
+        <a class="hq" href="#svc-ceramique"><svg class="i"><use href="#i-drop"/></svg><span>Céramique</span></a>
+        <a class="hq" href="#svc-polissage"><svg class="i"><use href="#i-spark"/></svg><span>Polissage</span></a>
+        <a class="hq" href="#svc-interieur"><svg class="i"><use href="#i-seat"/></svg><span>Intérieur</span></a>
+      </div>
+    </nav>
     <ul class="trust">
       <li><strong>5.0</strong><span class="trust-stars" aria-hidden="true"><svg class="i"><use href="#i-star"/></svg><svg class="i"><use href="#i-star"/></svg><svg class="i"><use href="#i-star"/></svg><svg class="i"><use href="#i-star"/></svg><svg class="i"><use href="#i-star"/></svg></span><span>Avis Google</span></li>
       <li><strong>10 ans</strong><span>de garantie sur le PPF</span></li>
@@ -209,10 +220,6 @@
       <span class="f-ico"><svg class="i"><use href="#i-shield"/></svg></span>
       <span class="f-txt"><b>Film PPF</b><small>Protection jusqu'à 10 ans</small></span>
       <span class="f-meter"><span></span></span>
-    </div>
-    <div class="float f-wa" data-depth="3.4" aria-hidden="true">
-      <span class="f-ico f-ico-wa"><svg class="i"><use href="#i-wa"/></svg></span>
-      <span class="f-txt"><b>Votre devis</b><small>Gratuit, en 30 secondes</small></span>
     </div>
   </div>
 </section>
@@ -246,7 +253,7 @@
     </header>
 
     <div class="bento">
-      <article class="card spot b-ppf" data-reveal>
+      <article class="card spot b-ppf" id="svc-ppf" data-reveal>
         <div class="card-in">
           <div class="card-media"><img src="assets/img/svc-ppf.webp" alt="Pose de film de protection PPF transparent sur une carrosserie noire, chez Carlab" loading="lazy" width="900" height="675"></div>
           <div class="card-body">
@@ -266,7 +273,7 @@
         </div>
       </article>
 
-      <article class="card spot b-cer" data-reveal>
+      <article class="card spot b-cer" id="svc-ceramique" data-reveal>
         <div class="card-in">
           <div class="card-media"><img src="assets/img/svc-ceramique.webp" alt="Gouttes d'eau qui perlent sur une carrosserie protégée par céramique" loading="lazy" width="900" height="675"></div>
           <div class="card-body">
@@ -281,7 +288,7 @@
         </div>
       </article>
 
-      <article class="card spot b-sm" data-reveal>
+      <article class="card spot b-sm" id="svc-fume" data-reveal>
         <div class="card-in">
           <div class="card-media"><img src="assets/img/svc-fume.webp" alt="Pose de film teinté sur la vitre arrière d'une BMW" loading="lazy" width="900" height="675"></div>
           <div class="card-body">
@@ -293,7 +300,7 @@
         </div>
       </article>
 
-      <article class="card spot b-sm" data-reveal>
+      <article class="card spot b-sm" id="svc-covering" data-reveal>
         <div class="card-in">
           <div class="card-media"><img src="assets/img/svc-covering.webp" alt="Pose d'un film de covering sur une portière" loading="lazy" width="900" height="675"></div>
           <div class="card-body">
@@ -306,7 +313,7 @@
         </div>
       </article>
 
-      <article class="card spot b-sm" data-reveal>
+      <article class="card spot b-sm" id="svc-polissage" data-reveal>
         <div class="card-in">
           <div class="card-media"><img src="assets/img/svc-polissage.webp" alt="Polissage du capot d'une voiture blanche à la polisseuse, chez Carlab" loading="lazy" width="900" height="675"></div>
           <div class="card-body">
@@ -318,7 +325,7 @@
         </div>
       </article>
 
-      <article class="card spot b-half" data-reveal>
+      <article class="card spot b-half" id="svc-interieur" data-reveal>
         <div class="card-in card-row">
           <div class="card-media"><img src="assets/img/svc-interieur.webp" alt="Intérieur cuir d'une voiture après nettoyage" loading="lazy" width="900" height="675"></div>
           <div class="card-body">
@@ -961,7 +968,7 @@
   <input type="text" name="annonce"><input type="text" name="page"><input type="text" name="bot-field">
 </form>
 
-<script src="assets/js/app.js?v=20261208" defer></script>
+<script src="assets/js/app.js?v=20261208b" defer></script>
 <script type="module" src="assets/js/covering.js?v=20261207"></script>
 </body>
 </html>

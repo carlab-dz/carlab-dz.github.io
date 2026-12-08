@@ -202,7 +202,7 @@
     const words = el.textContent.trim().split(/[ \t\n\r]+/); // l'espace insécable ( ) garde deux mots ensemble
     el.innerHTML = words.map((w) => '<span class="w" style="transition-delay:' + (0.12 + (wi++) * 0.07).toFixed(2) + 's">' + esc(w) + '</span>').join(' ');
   });
-  ['.hero-news', '.hero .eyebrow', '.hero-sub', '.hero-ctas', '.trust', '.hero-deck'].forEach((s, i) => {
+  ['.hero-news', '.hero .eyebrow', '.hero-sub', '.hero-ctas', '.hero-quick', '.trust', '.hero-deck'].forEach((s, i) => {
     const el = $(s);
     if (el) { el.setAttribute('data-reveal', ''); el.style.setProperty('--d', (0.05 + i * 0.09).toFixed(2) + 's'); }
   });
