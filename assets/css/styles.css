@@ -1317,3 +1317,8 @@ main{overflow-x:clip}
   .hq-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
   .hq{min-height:68px;font-size:13.5px}
 }
+/* Cartes services : lien devis discret (user 2026-12-08 : « trop de Recevoir mon devis ») */
+.svc-link.svc-ask{font-size:14px;color:var(--muted)}
+.svc-link.svc-ask .i{color:var(--gold)}
+.svc-link.svc-ask:hover{color:var(--ink)}
+.card-actions .svc-link-ghost{color:var(--gold)}
