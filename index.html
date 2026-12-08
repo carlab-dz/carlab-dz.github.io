@@ -29,7 +29,7 @@
 <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@400,500,700,800,900&amp;display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Michroma&amp;family=Roboto:wght@400;500&amp;display=swap">
 <link rel="preload" as="image" href="assets/img/hero-poster.jpg">
-<link rel="stylesheet" href="assets/css/styles.css?v=20261207h">
+<link rel="stylesheet" href="assets/css/styles.css?v=20261208">
 
 <script type="application/ld+json">
 {
@@ -747,24 +747,28 @@
 
       <fieldset class="q-step" data-step="2" data-kind="vehicule">
         <legend class="q-title">Votre véhicule</legend>
-        <p class="q-hint">Le prix dépend surtout de la taille du véhicule.</p>
-        <div class="tiles tiles-sm">
-          <label class="tile"><input type="radio" name="vehicule_type" value="Citadine"><span class="tile-in"><b>Citadine</b></span></label>
-          <label class="tile"><input type="radio" name="vehicule_type" value="Berline"><span class="tile-in"><b>Berline</b></span></label>
-          <label class="tile"><input type="radio" name="vehicule_type" value="SUV / 4x4"><span class="tile-in"><b>SUV / 4x4</b></span></label>
-          <label class="tile"><input type="radio" name="vehicule_type" value="Pick-up / Utilitaire"><span class="tile-in"><b>Pick-up</b></span></label>
-          <label class="tile"><input type="radio" name="vehicule_type" value="Moto"><span class="tile-in"><b>Moto</b></span></label>
-          <label class="tile"><input type="radio" name="vehicule_type" value="Bateau"><span class="tile-in"><b>Bateau</b></span></label>
-        </div>
+        <p class="q-hint">Tapez le modèle : on vous indique la bonne catégorie (le prix en dépend).</p>
         <div class="q-row q-row-car">
           <label class="field"><span>Marque et modèle</span><input type="text" name="modele" placeholder="ex. Golf 8, Tiguan, Classe C…" autocomplete="off" list="models"></label>
           <label class="field"><span>Année</span><input type="text" name="annee" inputmode="numeric" maxlength="4" placeholder="ex. 2023" autocomplete="off"></label>
+        </div>
+        <p class="cat-hint" id="catHint" aria-live="polite" hidden></p>
+        <div class="tiles tiles-sm tiles-cat">
+          <label class="tile"><input type="radio" name="vehicule_type" value="Citadine"><span class="tile-in"><b>Citadine</b><small>Clio, 208, Polo, i10</small></span></label>
+          <label class="tile"><input type="radio" name="vehicule_type" value="Compact"><span class="tile-in"><b>Compact</b><small>Golf 8, A3, Leon, Classe A</small></span></label>
+          <label class="tile"><input type="radio" name="vehicule_type" value="Berline"><span class="tile-in"><b>Berline</b><small>Classe C, Série 3, Passat, T-Roc</small></span></label>
+          <label class="tile"><input type="radio" name="vehicule_type" value="SUV 4x2"><span class="tile-in"><b>SUV 4x2</b><small>Captur, Duster, 2008, Tiggo</small></span></label>
+          <label class="tile"><input type="radio" name="vehicule_type" value="SUV / 4x4"><span class="tile-in"><b>SUV / 4x4</b><small>Tiguan, X5, GLE, Cayenne</small></span></label>
+          <label class="tile"><input type="radio" name="vehicule_type" value="Pick-up"><span class="tile-in"><b>Pick-up</b><small>Hilux, L200, Amarok</small></span></label>
+          <label class="tile"><input type="radio" name="vehicule_type" value="Commercial"><span class="tile-in"><b>Commercial</b><small>Kangoo, Doblo, Berlingo</small></span></label>
+          <label class="tile"><input type="radio" name="vehicule_type" value="Moto"><span class="tile-in"><b>Moto</b></span></label>
+          <label class="tile"><input type="radio" name="vehicule_type" value="Bateau"><span class="tile-in"><b>Bateau</b></span></label>
         </div>
         <datalist id="models">
           <option value="Volkswagen Golf 8"><option value="Volkswagen Tiguan"><option value="Volkswagen Tayron"><option value="Volkswagen T-Roc">
           <option value="Audi A3"><option value="Audi Q5"><option value="Audi RS3"><option value="BMW Série 3"><option value="BMW X5">
           <option value="Mercedes Classe C"><option value="Mercedes Classe G"><option value="Mercedes GLE"><option value="Porsche Macan"><option value="Porsche Cayenne">
-          <option value="Toyota Hilux"><option value="Toyota Land Cruiser"><option value="Range Rover"><option value="Hyundai Tucson"><option value="Kia Sportage">
+          <option value="Toyota Hilux"><option value="Renault Captur"><option value="Dacia Duster"><option value="Renault Kangoo"><option value="Fiat Doblo"><option value="Citroën Berlingo"><option value="Peugeot 2008"><option value="Peugeot 3008"><option value="Toyota Land Cruiser"><option value="Range Rover"><option value="Hyundai Tucson"><option value="Kia Sportage">
           <option value="Seat Leon"><option value="Cupra Formentor"><option value="Skoda Octavia"><option value="Renault Clio"><option value="Peugeot 208"><option value="Chery Tiggo"><option value="Geely Coolray">
         </datalist>
         <p class="q-error" role="alert"></p>
@@ -820,7 +824,7 @@
         <p class="q-done-s" id="doneText">Votre demande est bien reçue. On vous recontacte très vite.</p>
         <div class="q-done-price" id="donePrice" hidden>
           <span class="dp-l" id="donePriceL">Votre estimation</span>
-          <span class="dp-k" id="donePriceK" hidden>Total à payer</span>
+          <span class="dp-k" id="donePriceK" hidden>Total estimé</span>
           <strong class="dp-v" id="donePriceV">—</strong>
           <span class="dp-s" id="donePriceS">Prix confirmé après inspection du véhicule à l'atelier.</span>
           <button type="button" class="btn btn-gold" id="donePdf"><svg class="i"><use href="#i-file"/></svg><span>Télécharger mon devis (PDF)</span></button>
@@ -957,7 +961,7 @@
   <input type="text" name="annonce"><input type="text" name="page"><input type="text" name="bot-field">
 </form>
 
-<script src="assets/js/app.js?v=20261207" defer></script>
+<script src="assets/js/app.js?v=20261208" defer></script>
 <script type="module" src="assets/js/covering.js?v=20261207"></script>
 </body>
 </html>

@@ -923,15 +923,67 @@
     return null;
   }
 
+  /* ---------- Catégorie du véhicule devinée depuis le modèle tapé ----------
+     Ordre = priorité (le plus précis d'abord). Mêmes règles que le CRM pour T-Roc / Kamiq / Ateca (= Berline). */
+  const CAT_RULES = [
+    ['Berline', /\b(t-?roc|kamiq|ateca)\b/],
+    ['SUV 4x2', /\b(c3 aircross|c4 aircross|c5 aircross|sandero stepway)\b/],
+    ['Commercial', /\b(kangoo|doblo|berlingo|partner|caddy|combo|rifter|dokker|citan|fiorino|qubo|nemo|bipper|jumpy|expert|trafic|master|boxer|jumper|ducato|vito|sprinter|transporter|crafter|proace|h-?1|staria|multivan|classe v|v-?class|tourneo|transit)\b/],
+    ['Pick-up', /\b(hilux|l200|triton|navara|ranger|amarok|d-?max|bt-?50|wingle|poer|cannon|gladiator|x-?class|classe x|frontier)\b/],
+    ['SUV / 4x4', /\b(gle|gls|glc|glk|ml|gl|g-?class|classe g|g ?63|g ?500|x[3-7]|ix|q[5-8]|sq[5-8]|rs ?q[38]|e-?tron|cayenne|macan|urus|bentayga|cullinan|dbx|levante|stelvio|range ?rover|velar|evoque|discovery|defender|land ?cruiser|prado|rav ?4|highlander|tiguan|tayron|touareg|teramont|kodiaq|tucson|santa ?fe|palisade|sportage|sorento|telluride|3008|5008|qashqai|x-?trail|patrol|pajero|outlander|cx-?5|cx-?60|cx-?90|wrangler|cherokee|compass|grand ?vitara|haval|h6|jolion|tiggo ?[789]|xc ?[469]0|model ?[xy]|koleos|austral|rafale|arkana|kuga|explorer|edge|tahoe|captiva)\b/],
+    ['SUV 4x2', /\b(captur|duster|stepway|2008|t-?cross|taigo|juke|kona|venue|creta|bayon|stonic|seltos|niro|xceed|arona|puma|ecosport|mokka|crossland|grandland|tiggo|coolray|binyue|emgrand x|jetour|omoda|vitara|s-?cross|kicks|yaris cross|c-?hr|hr-?v|cx-?30|cx-?3|q[23]|x[12]|gla|glb|ux|countryman)\b/],
+    ['Compact', /\b(golf|a3|s3|rs ?3|leon|cupra|formentor|born|focus|megane|i30|ceed|308|astra|classe a|a-?class|a ?(180|200|220|250|35|45)|serie 1|1 ?er|scala|civic|auris|mazda ?3|id\.?3|tipo|c4|ds ?4|zoe)\b/],
+    ['Berline', /\b(classe [ces]|[ces] ?(180|200|220|250|300|350|400|450|500|63)|cla|cls|serie [3-8]|a[4-8]|s[4-8]|rs ?[4-7]|passat|arteon|jetta|octavia|superb|508|407|406|301|accent|elantra|sonata|cerato|k5|optima|corolla|camry|avensis|mazda ?6|insignia|talisman|laguna|fluence|symbol|logan|latitude|model ?3|model ?s|giulia|ghibli|quattroporte|panamera|sentra|altima|virtus|elysee|linea|egea|emgrand|arrizo)\b/],
+    ['Citadine', /\b(clio|208|207|206|108|107|polo|up|i10|i20|picanto|rio|sandero|yaris|aygo|fiesta|corsa|ibiza|fabia|citigo|c1|c3|ds ?3|alto|celerio|swift|baleno|spark|aveo|sail|twingo|500|panda|punto|micra|jazz|mii|jimny|kwid|s-?presso)\b/]
+  ];
+  // « Série 3 » → « serie 3 », ponctuation → espaces ; espaces autour pour que \b marche au début et à la fin
+  const normModel = (v) => ' ' + String(v || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9.\- ]+/g, ' ').replace(/\s+/g, ' ').trim() + ' ';
+  function guessCat(modele) {
+    const m = normModel(modele);
+    if (m.trim().length < 2) return null;
+    for (const [cat, re] of CAT_RULES) if (re.test(m)) return cat;
+    return null;
+  }
+  const catHint = $('#catHint');
+  let catAuto = false; // la catégorie cochée vient de notre suggestion : elle suit le modèle tant que le client n'y touche pas
+  function syncCat(fromModel) {
+    if (!catHint) return;
+    const modele = form.elements.modele.value.trim();
+    const want = guessCat(modele);
+    const box = $('input[name="vehicule_type"]:checked', form);
+    if (want && fromModel && (!box || catAuto)) {
+      const t = $('input[name="vehicule_type"][value="' + want + '"]', form);
+      if (t && !t.checked) { t.checked = true; catAuto = true; }
+    }
+    const now = $('input[name="vehicule_type"]:checked', form);
+    if (!want) { catHint.hidden = true; return; }
+    const bad = !!(now && now.value !== want);
+    catHint.hidden = false;
+    catHint.classList.toggle('is-bad', bad);
+    catHint.textContent = bad
+      ? 'Attention : ' + modele + ' = « ' + want + ' », pas « ' + now.value + ' ». Choisissez « ' + want + ' » pour un devis juste.'
+      : modele + ' → catégorie « ' + want + ' ».';
+  }
+
   function validate(n) {
     clearErrors();
     const k = kindOf(n);
-    if (k === 'service' && !$$('input[name="services"]:checked', form).length) return err('Choisissez au moins un service.');
+    if (k === 'service') {
+      if (!$$('input[name="services"]:checked', form).length) return err('Choisissez au moins un service.');
+      const on = (v) => !!$('input[name="services"][value="' + v + '"]:checked', form);
+      if (on('ppf') && !$('input[name="ppf_zone"]:checked', form)) return err('PPF : cochez les zones à protéger (ou « Conseillez-moi »).');
+      if (on('ceramique') && !$('input[name="ceramique_duree"]:checked', form)) return err('Céramique : choisissez 3 ans, 5 ans ou « Conseillez-moi ».');
+    }
     if (k === 'rdv' && !form.elements.rdv.value && !form.elements.rdv_later.checked) {
       return err('Choisissez un créneau, ou cochez « rappelez-moi d\'abord ».');
     }
     if (k === 'vehicule') {
-      if (!$('input[name="vehicule_type"]:checked', form)) return err('Choisissez le type de véhicule.');
+      const mo = form.elements.modele;
+      if (mo.value.trim().length < 2) return err('Indiquez la marque et le modèle (ex. Golf 8).', mo);
+      const box = $('input[name="vehicule_type"]:checked', form);
+      if (!box) return err('Choisissez la catégorie du véhicule.');
+      const want = guessCat(mo.value);
+      if (want && box.value !== want) { syncCat(false); return err(mo.value.trim() + ' : choisissez « ' + want + ' » (pas « ' + box.value + ' »).'); }
       const an = form.elements.annee;
       if (an.value.trim() && !/^(19|20)\d{2}$/.test(an.value.trim())) return err('Année invalide (ex. 2023), ou laissez vide.', an);
     }
@@ -1003,10 +1055,10 @@
       clearErrors();
     }
     if (e.target.name === 'ppf_zone') $('[data-ppf-duree]', form).hidden = !ppfZones(new FormData(form)).some((z) => PPF_DUREE[z]);
-    if (e.target.name === 'vehicule_type') clearErrors();
+    if (e.target.name === 'vehicule_type') { catAuto = false; clearErrors(); syncCat(false); }
     updateSummary();
   });
-  form.addEventListener('input', updateSummary);
+  form.addEventListener('input', (e) => { if (e.target.name === 'modele') syncCat(true); updateSummary(); });
   nextBtn.addEventListener('click', () => { if (validate(cur)) showStep(cur + 1, true); });
   prevBtn.addEventListener('click', () => showStep(cur - 1, true));
   form.addEventListener('keydown', (e) => {
@@ -1181,8 +1233,11 @@
     const fd = new FormData(form);
     const g = (k) => String(fd.get(k) || '').trim();
     const size = g('vehicule_type');
+    // règle du CRM : T-Roc 2026 ou plus récent → PPF voiture complète 10 ans = 440 000 DA
+    const trocNeuf = /\bt-?roc\b/.test(normModel(g('modele'))) && +g('annee') >= 2026;
     // prix d'une case : nombre (prix fixe) ou [min, max] (fourchette) → { min, max }
     const price = (key) => {
+      if (trocNeuf && key === 'ppf:complete:10') return { min: 440000, max: 440000 };
       const it = key && PRIX && PRIX.items.find((x) => x.key === key);
       const p = it && it.prices ? it.prices[size] : null;
       if (Array.isArray(p) && p[0] > 0) return { min: p[0], max: p[1] || p[0] };
@@ -1318,10 +1373,10 @@
     doneWa.classList.toggle('btn-glass', hasPrice);
     $('#donePriceK').hidden = !quote;
     if (quote) {
-      $('#donePriceL').textContent = 'Votre devis n° ' + quote.number;
-      $('#donePriceV').textContent = fmtDA(quote.total);
+      $('#donePriceL').textContent = 'Devis estimatif n° ' + quote.number;
+      $('#donePriceV').textContent = '≈ ' + fmtDA(quote.total);
       $('#donePriceV').classList.remove('is-range');
-      $('#donePriceS').textContent = 'Devis officiel Carlab, avec notre cachet.';
+      $('#donePriceS').textContent = 'Devis estimatif · prix à confirmer à l\'atelier.';
       const pdfBtn = $('#donePdf');
       $('span', pdfBtn).textContent = 'Télécharger mon devis (PDF)';
       pdfBtn.onclick = () => {
@@ -1329,10 +1384,10 @@
         track('devis_pdf', { content_name: d.services, value: quote.total, currency: 'DZD' });
       };
       const row = $('[data-sum="prix"]');
-      if (row) { row.hidden = false; $('dt', row).textContent = 'Devis n° ' + quote.number; $('dd', row).textContent = fmtDA(quote.total); row.classList.add('is-filled'); }
+      if (row) { row.hidden = false; $('dt', row).textContent = 'Devis n° ' + quote.number; $('dd', row).textContent = '≈ ' + fmtDA(quote.total); row.classList.add('is-filled'); }
     } else if (hasPrice) {
-      $('#donePriceL').textContent = 'Votre estimation';
-      $('#donePriceV').textContent = qt.totalText;
+      $('#donePriceL').textContent = 'Devis estimatif';
+      $('#donePriceV').textContent = '≈ ' + qt.totalText;
       $('#donePriceV').classList.toggle('is-range', qt.totalMax > qt.total);
       $('#donePriceS').textContent = (qt.unpriced ? 'Hors prestation(s) sur devis. ' : '') + 'Prix confirmé après inspection du véhicule à l\'atelier.';
       const pdfBtn = $('#donePdf');
@@ -1348,7 +1403,7 @@
       : !d.rdv ? 'Votre demande est bien reçue. On vous recontacte très vite ' + chan
       : rdv === 'pris' ? 'Votre demande est bien reçue, mais le créneau de ' + when + ' vient d\'être réservé : on vous propose une autre heure très vite ' + chan
       : 'Votre demande de rendez-vous pour ' + when + ' est bien reçue. On vous la confirme très vite ' + chan;
-    $('span', doneWa).textContent = quote ? 'Recevoir mon devis sur WhatsApp' : ok ? 'Envoyer aussi sur WhatsApp' : 'Envoyer sur WhatsApp';
+    $('span', doneWa).textContent = quote ? 'Confirmer mon devis sur WhatsApp' : ok ? 'Envoyer aussi sur WhatsApp' : 'Envoyer sur WhatsApp';
     doneWa.href = quote
       ? waLink('Bonjour Carlab, j\'ai demandé un devis sur le site : n° ' + quote.number + ', ' + fmtDA(quote.total) + '. Le voici : ' + quote.page)
       : waLink(waMessage(d));
