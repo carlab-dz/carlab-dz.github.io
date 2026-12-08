@@ -29,7 +29,7 @@
 <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@400,500,700,800,900&amp;display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Michroma&amp;family=Roboto:wght@400;500&amp;display=swap">
 <link rel="preload" as="image" href="assets/img/hero-poster.jpg">
-<link rel="stylesheet" href="assets/css/styles.css?v=20261208c">
+<link rel="stylesheet" href="assets/css/styles.css?v=20261208d">
 
 <script type="application/ld+json">
 {
@@ -480,13 +480,10 @@
           <label class="c3d-field"><span>Marque et modèle</span><input type="text" id="c3dModel" list="models" placeholder="ex. Clio 5, Tucson, Hilux…" autocomplete="off" maxlength="40"></label>
           <button class="c3d-link c3d-back" type="button" id="c3dBack">← Revenir au catalogue</button>
         </div>
-        <div class="c3d-step c3d-s-fin">
-          <h3 class="c3d-h"><b>Finition.</b> Le toucher du vinyle.</h3>
-          <div class="c3d-fins" role="radiogroup" aria-label="Finition"><button class="opt opt-fin" type="button" role="radio" data-fin="brillant"><span class="ball ball-brillant" aria-hidden="true"></span><span class="opt-t">Brillant</span><span class="opt-s">Effet laqué, reflets profonds</span></button><button class="opt opt-fin is-on" type="button" role="radio" data-fin="satine"><span class="ball ball-satine" aria-hidden="true"></span><span class="opt-t">Satiné</span><span class="opt-s">Reflets doux et feutrés</span></button><button class="opt opt-fin" type="button" role="radio" data-fin="mat"><span class="ball ball-mat" aria-hidden="true"></span><span class="opt-t">Mat</span><span class="opt-s">Zéro reflet, très moderne</span></button><button class="opt opt-fin" type="button" role="radio" data-fin="metal"><span class="ball ball-metal" aria-hidden="true"></span><span class="opt-t">Métallisé</span><span class="opt-s">Paillettes, éclat changeant</span></button></div>
-        </div>
         <div class="c3d-step c3d-s-col">
-          <h3 class="c3d-h"><b>Couleur.</b> <span id="c3dName">Gris Nardo</span></h3>
-          <div class="fss" id="c3dChips" data-fin="satine" role="radiogroup" aria-label="Couleur du covering"></div>
+          <h3 class="c3d-h"><b>Couleur et finition.</b> <span id="c3dName">Gris Nardo</span></h3>
+          <div class="seg c3d-finseg" role="radiogroup" aria-label="Finition"><span class="seg-thumb" aria-hidden="true"></span><button type="button" role="radio" data-fin="brillant">Brillant</button><button type="button" role="radio" data-fin="satine" class="is-on">Satiné</button><button type="button" role="radio" data-fin="mat">Mat</button><button type="button" role="radio" data-fin="metal">Métallisé</button></div>
+          <div class="fss fss-sm" id="c3dChips" data-fin="satine" role="radiogroup" aria-label="Couleur du covering"></div>
         </div>
         <div class="c3d-sum">
           <p><span>Votre covering</span><b id="c3dSum">Audi RS6 Avant · Gris Nardo satiné</b></p>
@@ -968,7 +965,7 @@
   <input type="text" name="annonce"><input type="text" name="page"><input type="text" name="bot-field">
 </form>
 
-<script src="assets/js/app.js?v=20261208b" defer></script>
-<script type="module" src="assets/js/covering.js?v=20261207"></script>
+<script src="assets/js/app.js?v=20261208d" defer></script>
+<script type="module" src="assets/js/covering.js?v=20261208d"></script>
 </body>
 </html>

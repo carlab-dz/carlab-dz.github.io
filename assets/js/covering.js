@@ -5,7 +5,7 @@
    2) Il choisit la finition puis la couleur (nuancier de films) : la photo est repeinte (covering-photo.js).
    Couleurs : COLORS. Finitions : FIN.
    ========================================================================== */
-import { createPhotoEngine } from './covering-photo.js?v=20261207';
+import { createPhotoEngine } from './covering-photo.js?v=20261208d';
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
@@ -169,7 +169,13 @@ async function showOwn(file) {
     await ph.load(file);
     ph.tolerance(+($('#c3dTol')?.value || 16));
     ph.set({ color: COLORS[state.color][1], fin: state.fin });
-    tip('Touchez la carrosserie sur la photo', true);
+    // la carrosserie est trouvée toute seule : choisir une couleur ou une finition repeint la voiture tout de suite
+    let found = false;
+    fade(() => { found = ph.auto(); });
+    if (found) {
+      tip('Choisissez une couleur. Une partie oubliée ? Touchez-la', true);
+      clearTimeout(bindPhotoTaps.t); bindPhotoTaps.t = setTimeout(() => tip('', false), 4200);
+    } else tip('Touchez la carrosserie sur la photo', true);
   } catch (e) {
     console.error(e); tip('Cette photo ne s\'ouvre pas, essayez-en une autre', true);
   }

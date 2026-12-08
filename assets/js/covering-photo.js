@@ -424,6 +424,56 @@ export function createPhotoEngine(view) {
       if (ok) { buildAlpha(); recolor(); draw(); }
       return ok;
     },
+    // photo du client : trouver la carrosserie tout seul (la couleur la plus présente au centre de la photo),
+    // pour que la voiture change de couleur dès le premier choix, sans toucher la photo. false = pas sûr → le client touche.
+    auto() {
+      if (preset || !lab) return false;
+      const cand = [];
+      for (let v = 0.36; v <= 0.63; v += 0.03) for (let u = 0.22; u <= 0.78; u += 0.04) {
+        const sx = Math.min(SW - 3, Math.max(2, (u * SW) | 0)), sy = Math.min(SH - 3, Math.max(2, (v * SH) | 0));
+        let L = 0, a = 0, b = 0, g = 0;
+        for (let dy = -2; dy <= 2; dy++) for (let dx = -2; dx <= 2; dx++) { const i = (sy + dy) * SW + sx + dx, p = i * 3; L += lab[p]; a += lab[p + 1]; b += lab[p + 2]; g += grad[i]; }
+        if (g / 25 > 3) continue; // sur un contour (vitre, poignée, phare) : pas un bon point
+        cand.push({ sx, sy, L: L / 25, a: a / 25, b: b / 25 });
+      }
+      if (cand.length < 6) return false;
+      // pour chaque point : combien d'autres ont la même teinte ; la carrosserie est souvent le groupe le plus grand
+      for (const c of cand) {
+        const ch = Math.hypot(c.a, c.b), wL = ch < 10 ? 0.7 : 0.28;
+        c.grp = cand.filter((o) => { const dL = (o.L - c.L) * wL, da = o.a - c.a, db = o.b - c.b; return dL * dL + da * da + db * db < 100; });
+        c.score = c.grp.length + Math.min(ch, 40) / 20; // à égalité, la plus colorée (pas le pneu ni la vitre)
+      }
+      cand.sort((x, y) => y.score - x.score);
+      const n = SW * SH, keep = mask.slice(), tried = new Set(); let tries = 0;
+      // une zone qui touche beaucoup les bords de la photo = le sol, la route, un mur ou le ciel : on l'annule
+      const decor = (before) => {
+        let top = 0, bot = 0, lef = 0, rig = 0, add = 0, sy = 0;
+        for (let i = 0; i < n; i++) {
+          if (!mask[i] || before[i]) continue;
+          add++; const x = i % SW, y = (i / SW) | 0; sy += y;
+          if (y <= 1) top++; if (y >= SH - 2) bot++; if (x <= 1) lef++; if (x >= SW - 2) rig++;
+        }
+        return add > n * 0.4 || (add && sy / add > SH * 0.7) || top > SW * 0.12 || bot > SW * 0.3 || lef > SH * 0.3 || rig > SH * 0.3;
+      };
+      for (const best of cand) {
+        if (tries >= 3) break;
+        if (best.grp.length < 4 || tried.has(best)) continue;
+        best.grp.forEach((o) => tried.add(o)); tries++;
+        mask.fill(0);
+        const step = Math.max(1, Math.floor(best.grp.length / 8));
+        const seeds = best.grp.filter((_, k) => k % step === 0).slice(0, 8);
+        for (const s of seeds) {
+          if (mask[s.sy * SW + s.sx]) continue;
+          const before = mask.slice();
+          if (grow(s.sx, s.sy, false) && decor(before)) mask.set(before);
+        }
+        let area = 0;
+        for (let i = 0; i < n; i++) if (mask[i]) area++;
+        if (area / n >= 0.03 && area / n <= 0.5) { buildAlpha(); recolor(); draw(); return true; }
+      }
+      mask.set(keep);
+      return false;
+    },
     seeds(list) { // points de départ connus (photos de démo), coordonnées 0..1
       let any = false;
       list.forEach(([u, v]) => { if (grow(Math.min(SW - 1, (u * SW) | 0), Math.min(SH - 1, (v * SH) | 0), false)) any = true; });
